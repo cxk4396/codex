@@ -1,0 +1,16 @@
+{
+  "skillId": "free_replace_v1",
+  "name": "自由替换",
+  "version": "1.0.0",
+  "category": "image-editing",
+  "materialTags": ["产品", "UI", "配件", "安装后效果图", "尺寸图", "文案", "未分类"],
+  "regionTypes": ["主体区域", "屏幕区域", "标题区域", "说明区域"],
+  "supportedActions": ["replace_product", "replace_ui", "edit_text", "preserve_region"],
+  "mappingRules": [],
+  "constraints": ["优先遵守结构化连线", "不猜测未标注区域", "尽量保持原图风格与透视"],
+  "outputPolicy": {
+    "resizeToInput": true,
+    "defaultMode": "stretch",
+    "defaultFormat": "png"
+  }
+}

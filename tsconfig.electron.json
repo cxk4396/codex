@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist-electron",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "rootDir": "."
+  },
+  "include": ["electron/**/*.ts", "src/services/**/*.ts", "src/db/**/*.ts", "src/types/**/*.ts", "src/utils/**/*.ts"]
+}

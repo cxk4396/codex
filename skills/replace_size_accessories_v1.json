@@ -1,0 +1,27 @@
+{
+  "skillId": "replace_size_accessories_v1",
+  "name": "替换尺寸与配件",
+  "version": "1.0.0",
+  "category": "image-editing",
+  "materialTags": ["产品", "UI", "配件", "安装后效果图", "尺寸图", "文案", "未分类"],
+  "regionTypes": ["主体区域", "屏幕区域", "标题区域", "说明区域"],
+  "supportedActions": ["replace_product", "replace_ui", "edit_text", "preserve_region"],
+  "mappingRules": [
+    {
+      "action": "replace_product",
+      "requiresMaterialTag": "配件",
+      "targetRegionType": "主体区域"
+    },
+    {
+      "action": "replace_ui",
+      "requiresMaterialTag": "尺寸图",
+      "targetRegionType": "说明区域"
+    }
+  ],
+  "constraints": ["保持信息排布清晰", "尺寸标注需完整", "配件展示需清楚", "不新增无关组件"],
+  "outputPolicy": {
+    "resizeToInput": true,
+    "defaultMode": "stretch",
+    "defaultFormat": "png"
+  }
+}

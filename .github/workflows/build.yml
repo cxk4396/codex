@@ -1,0 +1,84 @@
+name: Build And Release
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify
+        run: npm run verify
+
+  package-windows:
+    runs-on: windows-latest
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    env:
+      AI_API_KEY: ${{ secrets.AI_API_KEY || '' }}
+      AI_API_BASE_URL: https://api.timebackward.com/v1
+      AI_API_MODEL: gpt-5.4-mini
+      GEMINI_API_BASE_URL: https://api.timebackward.com
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || '' }}
+      GEMINI_MODEL: gemini-3.1-flash-image-preview
+      MATERIAL_BROWSER_URL: https://www.google.com
+      APP_DATA_DIR: ./app-data
+      MOCK_AI: "true"
+      WS_PORT: "38991"
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Windows installer
+        run: npx electron-builder --win nsis --publish never
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-image-workbench-windows
+          path: |
+            release/*.exe
+            release/*.blockmap
+            release/latest*.yml
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release/*.exe
+            release/*.blockmap
+            release/latest*.yml

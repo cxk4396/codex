@@ -1,0 +1,27 @@
+{
+  "skillId": "replace_install_scene_v1",
+  "name": "替换安装场景",
+  "version": "1.0.0",
+  "category": "image-editing",
+  "materialTags": ["产品", "UI", "配件", "安装后效果图", "尺寸图", "文案", "未分类"],
+  "regionTypes": ["主体区域", "屏幕区域", "标题区域", "说明区域"],
+  "supportedActions": ["replace_product", "replace_ui", "edit_text", "preserve_region"],
+  "mappingRules": [
+    {
+      "action": "replace_product",
+      "requiresMaterialTag": "安装后效果图",
+      "targetRegionType": "主体区域"
+    },
+    {
+      "action": "replace_ui",
+      "requiresMaterialTag": "UI",
+      "targetRegionType": "屏幕区域"
+    }
+  ],
+  "constraints": ["保持安装环境真实", "保持光影一致", "不破坏原图视角", "文字修改需保留版式"],
+  "outputPolicy": {
+    "resizeToInput": true,
+    "defaultMode": "stretch",
+    "defaultFormat": "png"
+  }
+}

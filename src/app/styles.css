@@ -1,0 +1,139 @@
+:root {
+  color-scheme: light;
+  --bg: #eef2e8;
+  --panel: rgba(255, 252, 245, 0.92);
+  --panel-border: rgba(61, 52, 37, 0.14);
+  --accent: #b8502d;
+  --accent-strong: #71361d;
+  --text: #2d2418;
+  --muted: #6e6150;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+  font-family: "Segoe UI", "PingFang SC", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 210, 176, 0.55), transparent 30%),
+    linear-gradient(180deg, #f6f1e7, #e6ebe0);
+  color: var(--text);
+}
+
+body {
+  overflow: hidden;
+}
+
+.app-shell {
+  height: 100%;
+  background: transparent;
+}
+
+.sidebar,
+.content-shell {
+  background: transparent !important;
+  padding: 16px;
+}
+
+.pane-card {
+  height: calc(100vh - 32px);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px rgba(80, 59, 30, 0.1);
+}
+
+.pane-scroll {
+  height: 100%;
+  overflow: auto;
+  padding: 18px;
+}
+
+.loading-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.subtle-text {
+  color: var(--muted);
+}
+
+.canvas-toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.canvas-wrapper {
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(242, 235, 225, 0.9));
+  border: 1px solid rgba(60, 50, 36, 0.1);
+  padding: 12px;
+  min-height: 680px;
+}
+
+.canvas-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.property-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.material-card {
+  cursor: pointer;
+}
+
+.material-thumb {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #f3efe6;
+}
+
+.json-preview {
+  background: #201b15;
+  color: #f7ecdf;
+  border-radius: 16px;
+  padding: 14px;
+  max-height: 300px;
+  overflow: auto;
+  font-size: 12px;
+}
+
+.prompt-preview {
+  white-space: pre-wrap;
+  background: #f7f1e7;
+  border: 1px solid rgba(60, 50, 36, 0.12);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.browser-frame {
+  width: 100%;
+  min-height: 280px;
+  border: 0;
+  border-radius: 16px;
+  background: white;
+}
